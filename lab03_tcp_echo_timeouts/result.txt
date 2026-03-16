@@ -1,0 +1,31 @@
+=== терминал сервера ===
+server is listening on 9090
+new client ('127.0.0.1', 54321)
+received hello
+received world
+received exit
+client left
+no client, listening again
+new client ('127.0.0.1', 54322)
+received test
+timeout, closing connection
+client left
+no client, listening again
+^Cserver stop
+
+=== терминал клиента (первый сеанс - нормальная работа) ===
+message (exit to quit): hello
+echo hello
+message (exit to quit): world
+echo world
+message (exit to quit): exit
+
+=== терминал клиента (второй сеанс - демонстрация таймаута) ===
+message (exit to quit): test
+echo test
+(ждем 60 секунд - сервер закрывает соединение по таймауту)
+Connection closed by server
+
+=== терминал клиента (третий сеанс - клиентский таймаут) ===
+message (exit to quit): (ждем 10 секунд без ввода)
+timeout

@@ -1,0 +1,25 @@
+=== терминал сервера ===
+Bank server listening on port 9092
+Client connected from ('127.0.0.1', 54323)
+Response sent, balance: 1000
+Client connected from ('127.0.0.1', 54324)
+Response sent, balance: 1500
+Client connected from ('127.0.0.1', 54325)
+Response sent, balance: 1300
+
+=== терминал клиента (первый запуск) ===
+Action (balance / deposit / withdraw): balance
+Sending request: {'action': 'balance'}
+Success! Current balance: 1000
+
+=== терминал клиента (второй запуск) ===
+Action (balance / deposit / withdraw): deposit
+Amount: 500
+Sending request: {'action': 'deposit', 'amount': 500}
+Success! Current balance: 1500
+
+=== терминал клиента (третий запуск) ===
+Action (balance / deposit / withdraw): withdraw
+Amount: 200
+Sending request: {'action': 'withdraw', 'amount': 200}
+Success! Current balance: 1300
